@@ -280,4 +280,4 @@ package is private by default (GitHub → your profile → Packages → the pack
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

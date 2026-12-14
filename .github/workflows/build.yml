@@ -91,7 +91,7 @@ jobs:
           labels: |
             org.opencontainers.image.title=misp-attachment-purge
             org.opencontainers.image.description=Scheduled job that hard-deletes attachment and malware-sample attributes from MISP via PyMISP
-            org.opencontainers.image.licenses=GPL-3.0-only
+            org.opencontainers.image.licenses=MIT
 
       # Build once into the runner's Docker so Trivy can scan it before anything is pushed
       - name: Build for scan
