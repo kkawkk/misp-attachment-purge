@@ -9,7 +9,7 @@ ARG REVISION=unknown
 
 LABEL org.opencontainers.image.title="misp-attachment-purge" \
       org.opencontainers.image.description="Scheduled job that hard-deletes attachment and malware-sample attributes from MISP via PyMISP" \
-      org.opencontainers.image.source="https://github.com/OWNER/misp-attachment-purge" \
+      org.opencontainers.image.source="https://github.com/kkawkk/misp-attachment-purge" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"

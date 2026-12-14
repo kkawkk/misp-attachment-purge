@@ -168,7 +168,7 @@ docker run --rm \
   -e MISP_URL=https://misp.example.org \
   -e MISP_KEY="$MISP_KEY" \
   -e DRY_RUN=true \
-  ghcr.io/<owner>/misp-attachment-purge:<tag>
+  ghcr.io/kkawkk/misp-attachment-purge:<tag>
 ```
 
 Pass the key from a shell variable (`-e MISP_KEY` without a value also works and reads it from your
@@ -183,7 +183,7 @@ Against a MISP with a self-signed certificate on the same machine, add `--networ
    - Trigger type **Schedule**, cron expression e.g. `0 * * * *` (hourly; Azure evaluates cron in **UTC**).
    - Settings: **replica timeout 1800** seconds, **retry limit 1**, **parallelism 1**, **replica completion count 1**.
 2. **Container.**
-   - Image source *Docker Hub or other registries*; image `ghcr.io/<owner>/misp-attachment-purge:<pinned tag>`
+   - Image source *Docker Hub or other registries*; image `ghcr.io/kkawkk/misp-attachment-purge:<pinned tag>`
      (see [Pinning](#pinning)).
    - If the GHCR package is private: registry login server `ghcr.io`, user name your GitHub user, password a
      GitHub token (classic PAT) with only **`read:packages`**. If the package is public, leave this empty.
@@ -221,7 +221,7 @@ Alert on `failed > 0`, on `stopped != "done"`, and on runs that stop appearing (
 
 ## Pinning
 
-Always deploy a **specific SHA or semver tag** (`ghcr.io/<owner>/misp-attachment-purge:1.0.0` or `:sha-1a2b3c4`),
+Always deploy a **specific SHA or semver tag** (`ghcr.io/kkawkk/misp-attachment-purge:1.0.0` or `:sha-1a2b3c4`),
 never `latest`. `latest` follows the main branch: a merged change, or a Dependabot update, would otherwise reach
 your MISP at the next scheduled run, untested. Upgrade by changing the tag on the job.
 
@@ -265,7 +265,7 @@ The PyMISP calls used:
 ### CI
 
 - `.github/workflows/build.yml`: ruff and pytest, then build the image, smoke-test it, and scan it with Trivy
-  (fails on fixable CRITICAL findings). It pushes to `ghcr.io/<owner>/misp-attachment-purge` only on `main` and
+  (fails on fixable CRITICAL findings). It pushes to `ghcr.io/kkawkk/misp-attachment-purge` only on `main` and
   `v*` tags, never for pull requests. Tags: `sha-<short sha>` always, `latest` on main, `1.2.3` on tag `v1.2.3`.
 - `.github/workflows/security-scan.yml`: a weekly Trivy scan of `:latest` (and right after each main build).
   Results go to the repository's Security tab (code scanning; on private repositories this needs GitHub
