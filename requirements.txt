@@ -7,7 +7,7 @@ pymisp==3.0.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 Deprecated==3.0.1
-idna==3.21
+idna==3.22
 python-dateutil==4.0.0
 requests==2.34.2
 tzdata==2026.6
