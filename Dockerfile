@@ -2,7 +2,7 @@
 # whenever the base image is rebuilt with security fixes. Alpine: about half the
 # download of the Debian slim image and far fewer OS packages to patch. All
 # dependencies ship musllinux wheels, so nothing is compiled.
-FROM python:3.14.10-alpine@sha256:9585527f17c3a40b81ccc6ddaedf7c50752e761dab54968009f7a4b634d4cc67
+FROM python:3.14.11-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
 
 ARG VERSION=dev
 ARG REVISION=unknown
