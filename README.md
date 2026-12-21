@@ -264,6 +264,10 @@ The PyMISP calls used:
 
 ### CI
 
+The image has no shell, BusyBox tools or `apk`: the Dockerfile removes them, with `apk` itself so that
+scanners still see the remaining packages. `docker exec` into the container therefore has nothing to run; use
+the job logs, or `docker run --entrypoint python` for a look inside a local build.
+
 - `.github/workflows/build.yml`: ruff and pytest, then build the image, smoke-test it, and scan it with Trivy
   (fails on fixable CRITICAL findings). It pushes to `ghcr.io/kkawkk/misp-attachment-purge` only on `main` and
   `v*` tags, never for pull requests. Tags: `sha-<short sha>` always, `latest` on main, `1.2.3` on tag `v1.2.3`.
